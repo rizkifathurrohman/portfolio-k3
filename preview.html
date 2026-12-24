@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSE Portfolio Preview</title>
+
+    
+<style>
+ 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f3;
+    color: #263b37;
+}
+
+.preview-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e9e5;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.preview-header {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8eeeb;
+}
+
+.preview-header h2 {
+    margin: 0 0 9px;
+    color: #164e46;
+    font-size: 23px;
+}
+
+.preview-header p {
+    margin: 0;
+    color: #7a8984;
+    font-size: 13px;
+}
+
+.image-container {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: #f7f9f8;
+    border: 1px solid #e5ebe8;
+    border-radius: 8px;
+}
+
+.image-container img {
+    display: block;
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.navigation button {
+    padding: 11px 22px;
+    border: 1px solid #164e46;
+    border-radius: 6px;
+    background: #164e46;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.navigation button:hover:not(:disabled) {
+    background: #103b35;
+}
+
+.navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#counter {
+    min-width: 110px;
+    color: #64736f;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.preview-footer {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #e8eeeb;
+    color: #82908b;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 10px;
+    }
+
+    .preview-container {
+        padding: 18px 12px;
+    }
+
+    .preview-header h2 {
+        font-size: 18px;
+    }
+
+    .image-container {
+        min-height: 250px;
+        padding: 8px;
+    }
+
+    .image-container img {
+        max-height: 55vh;
+    }
+
+    .navigation {
+        gap: 8px;
+    }
+
+    .navigation button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    #counter {
+        min-width: 90px;
+        font-size: 12px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+    <div class="preview-container">
+
+        <div class="preview-header">
+            <h2 id="title"></h2>
+            <p>HSE Portfolio | Project Preview</p>
+        </div>
+
+        <div class="image-container">
+            <img id="previewImage" src="" alt="Preview Portfolio">
+        </div>
+
+        <div class="navigation">
+            <button id="prev" onclick="changeImage(-1)">
+                Sebelumnya
+            </button>
+
+            <span id="counter">Foto 1 dari 3</span>
+
+            <button id="next" onclick="changeImage(1)">
+                Berikutnya
+            </button>
+        </div>
+
+        <div class="preview-footer">
+            Occupational Health & Safety Portfolio
+        </div>
+
+    </div>
+</body>
+
+<script>
+    const projects = {
+        "monitoring-apd": {
+            title: "Monitoring APD & Alat K3",
+            images: [
+                "assets/hse-digitalization/MONITORING-DISTRIBUSI-APD-DAN-ALAT-K3/foto1.jpg",
+                "assets/hse-digitalization/MONITORING-DISTRIBUSI-APD-DAN-ALAT-K3/foto2.jpg",
+                "assets/hse-digitalization/MONITORING-DISTRIBUSI-APD-DAN-ALAT-K3/foto3.jpg"
+            ]
+        },
+
+        "accident-report": {
+            title: "Accident Report & Safe Man-Hours Dashboard",
+            images: [
+                "assets/hse-digitalization/ACCIDENT-REPORT---SAFE-MAN-HOURS-DASHBOARD/foto1.jpg",
+                "assets/hse-digitalization/ACCIDENT-REPORT---SAFE-MAN-HOURS-DASHBOARD/foto2.jpg",
+                "assets/hse-digitalization/ACCIDENT-REPORT---SAFE-MAN-HOURS-DASHBOARD/foto3.jpg"
+            ]
+        },
+
+        "monitoring-sepatu": {
+            title: "Monitoring APD Sepatu 2026",
+            images: [
+                "assets/hse-digitalization/Monitoring-APD-Sepatu-2026/foto1.jpg",
+                "assets/hse-digitalization/Monitoring-APD-Sepatu-2026/foto2.jpg"
+            ]
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const projectId = params.get("project");
+    const project = projects[projectId];
+
+    let currentIndex = 0;
+
+    function showImage() {
+        if (!project) {
+            document.getElementById("title").textContent =
+                "Preview tidak ditemukan";
+            document.getElementById("previewImage").style.display = "none";
+            return;
+        }
+
+        document.getElementById("title").textContent = project.title;
+
+        document.getElementById("previewImage").src =
+            project.images[currentIndex];
+
+        document.getElementById("counter").textContent =
+            "Foto " + (currentIndex + 1) + " dari " + project.images.length;
+
+        document.getElementById("prev").disabled = currentIndex === 0;
+        document.getElementById("next").disabled =
+            currentIndex === project.images.length - 1;
+    }
+
+    function changeImage(direction) {
+        currentIndex += direction;
+
+        if (currentIndex < 0 || currentIndex >= project.images.length) {
+            return;
+        }
+
+        showImage();
+    }
+
+    showImage();
+</script>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-container">
+
+        <!-- LOGO PORTFOLIO -->
+        <div class="footer-brand">
+            <span class="footer-shield">
+    <i class="fa-solid fa-shield"></i>
+    <i class="fa-solid fa-check"></i>
+</span>
+            <span>Portfolio</span>
+        </div>
+
+        <span class="footer-divider">|</span>
+
+        <!-- NAME -->
+        <div class="footer-name">
+            Muhammad Rizki Fathurrohman
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="footer-social">
+            <a href="https://www.linkedin.com/in/muhammadrizkifathurrohman/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+            <a href="mailto:rizkifathurrohman24@gmail.com"
+               aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+        </div>
+
+        <span class="footer-divider">|</span>
+
+        <!-- COPYRIGHT -->
+        <div class="footer-copyright">
+            © 2026 All Rights Reserved.
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
